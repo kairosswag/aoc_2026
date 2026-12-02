@@ -3,7 +3,6 @@ use std::io;
 use std::io::{Read, Write};
 
 fn main() {
-    let distances = build_distance_map();
     let mut input = [0u8; usize::pow(2, 11)];
 
     let stdin = io::stdin();
@@ -16,12 +15,12 @@ fn main() {
 
     let mut stdinlck = stdin.lock();
     let len = stdinlck.read(&mut input).unwrap();
-    let p1 = run(&distances, &input[..len-1]);
-    let p2 = run_2(&distances, &input[..len-1]);
+    let p1 = run(&input[..len - 1]);
+    let p2 = run_2(&input[..len - 1]);
     println!("{}\n{}", p1, p2);
 }
 
-fn run_2(distances: &HashMap<(u8, u8), usize>, input: &[u8]) -> usize {
+fn run_2(input: &[u8]) -> usize {
     let mut counts = [0u16; 128];
     for val in input {
         counts[*val as usize] += 1;
@@ -41,22 +40,22 @@ fn run_2(distances: &HashMap<(u8, u8), usize>, input: &[u8]) -> usize {
             next = (next + 5) % 6;
         }
 
-        let distance = distances.get(&(PATTERN[curr], PATTERN[next])).expect("something");
+        let distance = distance(PATTERN[curr], PATTERN[next]);
         total += distance;
         total += (counts[next_best[next] as usize] - 1) as usize * 6;
         next_best[next] = 0;
         curr = next;
-
     }
     total
 }
 
-fn run(distances: &HashMap<(u8, u8), usize>, input: &[u8]) -> usize {
+fn run(input: &[u8]) -> usize {
     let total: usize = input
         .array_windows()
-        .map(|[a, b]| distances.get(&(*a, *b)).expect("Could not find distance"))
+        .map(|[a, b]| distance(*a, *b))
         .sum();
-    total + distances.get(&(RED, input[0])).expect("Could not find distance")
+    total
+        + distance(RED, input[0])
 }
 
 const RED: u8 = 114;
@@ -68,30 +67,60 @@ const VIOLET: u8 = 118;
 
 const PATTERN: [u8; 6] = [RED, ORANGE, YELLOW, GREEN, BLUE, VIOLET];
 
-fn build_distance_map() -> HashMap<(u8, u8), usize> {
-    let mut map = HashMap::new();
-    for a in 0..PATTERN.len() {
-        for b in 0..PATTERN.len() {
-            let distance = if a >= b { 6 + b - a } else { b - a };
-            map.insert((PATTERN[a], PATTERN[b]), distance);
-        }
+fn distance(a: u8, b: u8) -> usize {
+    match (a, b) {
+        (RED, RED)
+        | (ORANGE, ORANGE)
+        | (YELLOW, YELLOW)
+        | (GREEN, GREEN)
+        | (BLUE, BLUE)
+        | (VIOLET, VIOLET) => 6,
+        (RED, VIOLET)
+        | (ORANGE, RED)
+        | (YELLOW, ORANGE)
+        | (GREEN, YELLOW)
+        | (BLUE, GREEN)
+        | (VIOLET, BLUE) => 5,
+        (RED, BLUE)
+        | (ORANGE, VIOLET)
+        | (YELLOW, RED)
+        | (GREEN, ORANGE)
+        | (BLUE, YELLOW)
+        | (VIOLET, GREEN) => 4,
+        (RED, GREEN)
+        | (ORANGE, BLUE)
+        | (YELLOW, VIOLET)
+        | (GREEN, RED)
+        | (BLUE, ORANGE)
+        | (VIOLET, YELLOW) => 3,
+        (RED, YELLOW)
+        | (ORANGE, GREEN)
+        | (YELLOW, BLUE)
+        | (GREEN, VIOLET)
+        | (BLUE, RED)
+        | (VIOLET, ORANGE) => 2,
+        (RED, ORANGE)
+        | (ORANGE, YELLOW)
+        | (YELLOW, GREEN)
+        | (GREEN, BLUE)
+        | (BLUE, VIOLET)
+        | (VIOLET, RED) => 1,
+        _ => unreachable!(),
     }
-    map
 }
+
+
 
 #[test]
 fn test() {
-    let distances = build_distance_map();
     let program = "obbvb";
-    let total = run(&distances, program.as_bytes());
+    let total = run(program.as_bytes());
     assert_eq!(total, 16);
 }
 
-
 #[test]
 fn test_2() {
-    let distances = build_distance_map();
     let program = "groovyyoyo";
-    let total = run_2(&distances, program.as_bytes());
+    let total = run_2(program.as_bytes());
     assert_eq!(total, 55);
 }
