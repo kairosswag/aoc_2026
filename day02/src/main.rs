@@ -29,25 +29,15 @@ fn run(input: &[u8]) -> (usize, usize) {
         total_p1 += distance(input[i - 1], input[i]);
     }
     let mut total = counts[RED as usize] as usize * 6;
-    let mut next_best = PATTERN.clone();
-    next_best[0] = 0;
-    let mut curr = 0;
-    for idx in 0..PATTERN.len() {
-        if counts[PATTERN[idx] as usize] == 0 {
-            next_best[idx] = 0;
-        }
-    }
-    while next_best.iter().any(|&x| x > 0) {
-        let mut next = curr;
-        while next_best[next] == 0 {
-            next = (next + 5) % 6;
-        }
 
-        let distance = distance(PATTERN[curr], PATTERN[next]);
-        total += distance;
-        total += (counts[next_best[next] as usize] - 1) as usize * 6;
-        next_best[next] = 0;
-        curr = next;
+    let mut curr_pos = 0;
+    for idx in (1..PATTERN.len()).rev() {
+        if counts[PATTERN[idx] as usize] == 0 {
+            continue;
+        }
+        total += distance(PATTERN[curr_pos], PATTERN[idx]);
+        total += (counts[PATTERN[idx] as usize] - 1) as usize * 6;
+        curr_pos = idx;
     }
     (total_p1, total)
 }
