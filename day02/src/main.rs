@@ -15,15 +15,18 @@ fn main() {
 
     let mut stdinlck = stdin.lock();
     let len = stdinlck.read(&mut input).unwrap();
-    let p1 = run(&input[..len - 1]);
-    let p2 = run_2(&input[..len - 1]);
+    let (p1, p2) = run(&input[..len - 1]);
     println!("{}\n{}", p1, p2);
 }
 
-fn run_2(input: &[u8]) -> usize {
+fn run(input: &[u8]) -> (usize, usize) {
     let mut counts = [0u16; 128];
-    for val in input {
-        counts[*val as usize] += 1;
+    let mut total_p1 = 0;
+    counts[input[0] as usize] += 1;
+    total_p1 += distance(RED, input[0]);
+    for i in 1..input.len() {
+        counts[input[i] as usize] += 1;
+        total_p1 += distance(input[i - 1], input[i]);
     }
     let mut total = counts[RED as usize] as usize * 6;
     let mut next_best = PATTERN.clone();
@@ -46,17 +49,9 @@ fn run_2(input: &[u8]) -> usize {
         next_best[next] = 0;
         curr = next;
     }
-    total
+    (total_p1, total)
 }
 
-fn run(input: &[u8]) -> usize {
-    let total: usize = input
-        .array_windows()
-        .map(|[a, b]| distance(*a, *b))
-        .sum();
-    total
-        + distance(RED, input[0])
-}
 
 const RED: u8 = 114;
 const ORANGE: u8 = 111;
@@ -114,13 +109,13 @@ fn distance(a: u8, b: u8) -> usize {
 #[test]
 fn test() {
     let program = "obbvb";
-    let total = run(program.as_bytes());
+    let (total, _) = run(program.as_bytes());
     assert_eq!(total, 16);
 }
 
 #[test]
 fn test_2() {
     let program = "groovyyoyo";
-    let total = run_2(program.as_bytes());
+    let (_, total) = run(program.as_bytes());
     assert_eq!(total, 55);
 }
