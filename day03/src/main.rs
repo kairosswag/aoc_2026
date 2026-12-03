@@ -1,7 +1,6 @@
 use std::io;
 use std::io::{Read, Write};
 
-
 fn main() {
     let mut input = [0u8; 25_000];
 
@@ -14,32 +13,47 @@ fn main() {
     stdout.flush().expect("Could not write 'go'");
     let mut stdinlck = stdin.lock();
     let len = stdinlck.read(&mut input).unwrap();
-    let res = solve(&input[..len]);
-    println!("{}", res);
+    let (p1, p2) = solve(&input[..len]);
+    println!("{}\n{}", p1, p2);
 }
 
-fn solve(input: &[u8]) -> usize {
-
+fn solve(input: &[u8]) -> (usize, usize) {
     let width = determine_width(&input);
-    let last = (width+1) * width;
+    let last = input.len();
     let mut squares = 0;
+    let mut rhombi = 0;
 
     // for go brrr
     for row in 0..width {
         let row_base = row * (width + 1);
         for col in 0..width {
-            if input[row_base + col] == '#' as u8 {
-                for next in col + 1..width {
-                    if input[row_base + next] == '#' as u8 {
-                        let diff = next - col;
-                        let bl = row_base + col + diff * (width + 1);
-                        let br = row_base + col + diff * (width + 1) + diff;
+            let point_a = row_base + col;
+            if input[point_a] == '#' as u8 {
+                for next_row in row..width {
+                    let next_row_base = next_row * (width + 1);
+                    for next_col in col + 1..width {
+                        let point_b = next_row_base + next_col;
+                        if input[point_b] == '#' as u8 {
+                            let diff_row = next_row - row;
+                            let diff_col = next_col - col;
 
-                        if br <= last
-                            && input[bl] == '#' as u8
-                            && input[br] == '#' as u8
-                        {
-                            squares += 1;
+                            let point_c = point_b - diff_row + diff_col * (width + 1);
+
+                            if col < diff_row {
+                                continue;
+                            }
+                            let point_d = point_a as i32 - diff_row as i32
+                                + (diff_col as i32 * (width as i32 + 1));
+                            if point_d > 0
+                                && point_c < last
+                                && input[point_c] == '#' as u8
+                                && input[point_d as usize] == '#' as u8
+                            {
+                                rhombi += 1;
+                                if diff_row == 0 {
+                                    squares += 1;
+                                }
+                            }
                         }
                     }
                 }
@@ -47,7 +61,7 @@ fn solve(input: &[u8]) -> usize {
         }
     }
 
-    squares
+    (squares, rhombi)
 }
 
 fn determine_width(input: &[u8]) -> usize {
@@ -59,14 +73,38 @@ fn determine_width(input: &[u8]) -> usize {
     unreachable!("dafuq")
 }
 
-
 #[test]
 fn test() {
     let test_input = "#..#
 .##.
 .##.
 #..#";
-    let res = solve(test_input.as_bytes());
-    assert_eq!(2, res);
+    let (p1, _p2) = solve(test_input.as_bytes());
+    assert_eq!(2, p1);
+}
 
+#[test]
+fn test2() {
+    let test_input = "#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#";
+    let (_p1, p2) = solve(test_input.as_bytes());
+    assert_eq!(6, p2);
+}
+
+#[test]
+fn test3() {
+    let test_input = "#######
+#######
+#######
+#######
+#######
+#######
+#######";
+    let (_p1, p2) = solve(test_input.as_bytes());
+    assert_eq!(196, p2);
 }
