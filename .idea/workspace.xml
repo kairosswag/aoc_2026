@@ -5,18 +5,23 @@
   </component>
   <component name="CargoProjects">
     <cargoProject FILE="$PROJECT_DIR$/Cargo.toml">
-      <package file="$PROJECT_DIR$">
+      <package file="$PROJECT_DIR$/day01">
+        <feature name="default" enabled="true" />
+      </package>
+      <package file="$PROJECT_DIR$/day02">
+        <feature name="default" enabled="true" />
+      </package>
+      <package file="$PROJECT_DIR$/day03">
+        <feature name="default" enabled="true" />
+      </package>
+      <package file="$PROJECT_DIR$/day04">
         <feature name="default" enabled="true" />
       </package>
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9362dc1d-b64c-4e51-9ce9-f39f2be65cc4" name="Changes" comment="Alle Jahre wieder">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/day1/Cargo.toml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/day1/benches/dayday01_benchmark.rs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/day1/src/lib.rs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/day1/src/main.rs" beforeDir="false" />
+    <list default="true" id="9362dc1d-b64c-4e51-9ce9-f39f2be65cc4" name="Changes" comment="alles mit cargo template, lösungen rüber gezogen">
+      <change beforePath="$PROJECT_DIR$/.idea/aoc_2026.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/aoc_2026.iml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,7 +29,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="3" />
+    <option name="cachedIndexableFilesCount" value="2293" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="ExecutionTargetManager" SELECTED_TARGET="RsBuildProfile:test" />
@@ -129,7 +134,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "master",
     "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "C:/Users/kairo/dev/aoc_2026/day01",
+    "last_opened_file_path": "C:/Users/kairo/dev/aoc_2026",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -222,6 +227,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Alle Jahre wieder" />
-    <option name="LAST_COMMIT_MESSAGE" value="Alle Jahre wieder" />
+    <MESSAGE value="alles mit cargo template, lösungen rüber gezogen" />
+    <option name="LAST_COMMIT_MESSAGE" value="alles mit cargo template, lösungen rüber gezogen" />
   </component>
 </project>
