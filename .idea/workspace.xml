@@ -20,6 +20,9 @@
       <package file="$PROJECT_DIR$/day05">
         <feature name="default" enabled="true" />
       </package>
+      <package file="$PROJECT_DIR$/day06">
+        <feature name="default" enabled="true" />
+      </package>
     </cargoProject>
   </component>
   <component name="ChangeListManager">
@@ -59,60 +62,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000013280899" />
-      <entry key="S2" value="1.0061254527818222" />
-      <entry key="S5" value="1.1732916762944725" />
-      <entry key="S10" value="1.7992333949747075" />
-      <entry key="S30" value="5.0833021487215415" />
-      <entry key="S60" value="9.449267762147903" />
-      <entry key="M2" value="18.869200890407797" />
-      <entry key="M5" value="43.89808812785651" />
-      <entry key="M10" value="75.22795208017838" />
-      <entry key="M15" value="107.52536635316817" />
-      <entry key="M30" value="219.54481623834442" />
-      <entry key="H1" value="432.47593653629656" />
-      <entry key="H2" value="695.0199094571309" />
-      <entry key="H4" value="916.4167958982441" />
-      <entry key="D1" value="1177.6839547987347" />
-      <entry key="W1" value="1231.6958171240092" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000000001235" />
+      <entry key="S5" value="1.0000076182205762" />
+      <entry key="S10" value="1.0042993287522568" />
+      <entry key="S30" value="1.515581244575083" />
+      <entry key="S60" value="3.7537450530266625" />
+      <entry key="M2" value="9.976255249636104" />
+      <entry key="M5" value="32.97968673992383" />
+      <entry key="M10" value="78.87110328125765" />
+      <entry key="M15" value="123.09261816195048" />
+      <entry key="M30" value="219.79014969594755" />
+      <entry key="H1" value="313.7585734306051" />
+      <entry key="H2" value="382.6812777841291" />
+      <entry key="H4" value="448.50495739080753" />
+      <entry key="D1" value="1111.0529004444459" />
+      <entry key="W1" value="1607.8419546989162" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.702488313925947E-160" />
-      <entry key="S2" value="1.3871499935161973E-40" />
-      <entry key="S5" value="1.1399949629472535E-16" />
-      <entry key="S10" value="1.0799006019445476E-8" />
-      <entry key="S30" value="0.0031696740219089876" />
-      <entry key="S60" value="0.13451824008011543" />
-      <entry key="M2" value="1.2289326918348484" />
-      <entry key="M5" value="5.4755220661526405" />
-      <entry key="M10" value="10.11096876744624" />
-      <entry key="M15" value="13.682705338901195" />
-      <entry key="M30" value="23.766537125903103" />
-      <entry key="H1" value="41.042293778467595" />
-      <entry key="H2" value="60.84837339155704" />
-      <entry key="H4" value="76.71325243881573" />
-      <entry key="D1" value="94.72837402577487" />
-      <entry key="W1" value="98.37436771715403" />
+      <entry key="MS500" value="1.7351926010680998E-112" />
+      <entry key="S2" value="1.3951092444885111E-28" />
+      <entry key="S5" value="1.0278544625043121E-11" />
+      <entry key="S10" value="4.506587818657659E-6" />
+      <entry key="S30" value="0.029150733990786055" />
+      <entry key="S60" value="0.314043815650895" />
+      <entry key="M2" value="1.4664631482449786" />
+      <entry key="M5" value="6.156040811517402" />
+      <entry key="M10" value="13.59956638877527" />
+      <entry key="M15" value="19.87575555048769" />
+      <entry key="M30" value="32.74118231578425" />
+      <entry key="H1" value="44.86328797702374" />
+      <entry key="H2" value="53.64063357386932" />
+      <entry key="H4" value="60.94563826863569" />
+      <entry key="D1" value="115.65918567198972" />
+      <entry key="W1" value="155.0752622508904" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9330329915368074" />
-      <entry key="MS500" value="0.986232705343252" />
-      <entry key="S2" value="1.0019688765608457" />
-      <entry key="S5" value="1.1534730606965469" />
-      <entry key="S10" value="1.7349155447549565" />
-      <entry key="S30" value="4.995904727815872" />
-      <entry key="S60" value="9.509130787919318" />
-      <entry key="M2" value="20.029768720110994" />
-      <entry key="M5" value="49.312641721489165" />
-      <entry key="M10" value="85.29035643687024" />
-      <entry key="M15" value="121.16471351477902" />
-      <entry key="M30" value="243.27089189480526" />
-      <entry key="H1" value="473.48103024825934" />
-      <entry key="H2" value="755.8401284528255" />
-      <entry key="H4" value="993.1122159287931" />
-      <entry key="D1" value="1272.4086561387965" />
-      <entry key="W1" value="1330.0696400730897" />
+      <entry key="MS100" value="0.9460576467255959" />
+      <entry key="MS500" value="0.9889709163809315" />
+      <entry key="S2" value="0.9972312513521421" />
+      <entry key="S5" value="0.9988978151484984" />
+      <entry key="S10" value="1.0034106339976763" />
+      <entry key="S30" value="1.5344874321010553" />
+      <entry key="S60" value="4.047639480939343" />
+      <entry key="M2" value="11.411716245051865" />
+      <entry key="M5" value="39.08086016402211" />
+      <entry key="M10" value="92.40349582362059" />
+      <entry key="M15" value="142.89908094537955" />
+      <entry key="M30" value="252.46977938390486" />
+      <entry key="H1" value="358.57786817794255" />
+      <entry key="H2" value="436.2950565691989" />
+      <entry key="H4" value="509.4352231691132" />
+      <entry key="D1" value="1226.7073586587896" />
+      <entry key="W1" value="1762.9163218453657" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -133,6 +136,7 @@
     "Cargo.Run day01.executor": "Run",
     "Cargo.Run day04.executor": "Run",
     "Cargo.Run day05.executor": "Run",
+    "Cargo.Run day06.executor": "Run",
     "Cargo.Run.executor": "Run",
     "Cargo.Test test_oct.executor": "Run",
     "Cargo.Test test_scanl.executor": "Run",
@@ -172,7 +176,7 @@
       <recent name="C:\Users\kairo\dev\aoc_2026\day01" />
     </key>
   </component>
-  <component name="RunManager" selected="Cargo.Run day05">
+  <component name="RunManager" selected="Cargo.Run day06">
     <configuration name="Bench day05" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
       <option name="buildProfileId" value="bench" />
       <option name="command" value="bench --package day05 --bench day05" />
@@ -205,6 +209,24 @@
       <option name="backtrace" value="SHORT" />
       <option name="isRedirectInput" value="true" />
       <option name="redirectInputPath" value="$PROJECT_DIR$/inputs/day05" />
+      <method v="2">
+        <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Run day06" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
+      <option name="buildProfileId" value="dev" />
+      <option name="command" value="run --package day06 --bin day06" />
+      <option name="workingDirectory" value="file://$PROJECT_DIR$" />
+      <envs />
+      <option name="emulateTerminal" value="false" />
+      <option name="channel" value="DEFAULT" />
+      <option name="requiredFeatures" value="true" />
+      <option name="allFeatures" value="false" />
+      <option name="withSudo" value="false" />
+      <option name="buildTarget" value="REMOTE" />
+      <option name="backtrace" value="SHORT" />
+      <option name="isRedirectInput" value="true" />
+      <option name="redirectInputPath" value="$PROJECT_DIR$/inputs/day06" />
       <method v="2">
         <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
       </method>
@@ -245,24 +267,6 @@
         <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Test tests_day05" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
-      <option name="buildProfileId" value="test" />
-      <option name="command" value="test --package day05 --bin day05 -- tests_day05" />
-      <option name="workingDirectory" value="file://$PROJECT_DIR$" />
-      <envs />
-      <option name="emulateTerminal" value="true" />
-      <option name="channel" value="DEFAULT" />
-      <option name="requiredFeatures" value="true" />
-      <option name="allFeatures" value="false" />
-      <option name="withSudo" value="false" />
-      <option name="buildTarget" value="REMOTE" />
-      <option name="backtrace" value="SHORT" />
-      <option name="isRedirectInput" value="false" />
-      <option name="redirectInputPath" value="" />
-      <method v="2">
-        <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="Test tests_day05::example" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
       <option name="buildProfileId" value="test" />
       <option name="command" value="test --package day05 --bin day05 -- tests_day05::example --exact" />
@@ -283,19 +287,19 @@
     </configuration>
     <list>
       <item itemvalue="Cargo.Run" />
+      <item itemvalue="Cargo.Run day06" />
       <item itemvalue="Cargo.Bench day05" />
       <item itemvalue="Cargo.Test test_oct" />
-      <item itemvalue="Cargo.Test tests_day05" />
       <item itemvalue="Cargo.Test tests_day05::example" />
       <item itemvalue="Cargo.Run day05" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Cargo.Run day05" />
+        <item itemvalue="Cargo.Run day06" />
         <item itemvalue="Cargo.Bench day05" />
+        <item itemvalue="Cargo.Run day05" />
         <item itemvalue="Cargo.Test tests_day05::example" />
         <item itemvalue="Cargo.Test test_oct" />
-        <item itemvalue="Cargo.Test tests_day05" />
       </list>
     </recent_temporary>
   </component>
