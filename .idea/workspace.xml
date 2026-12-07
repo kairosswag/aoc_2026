@@ -26,11 +26,10 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9362dc1d-b64c-4e51-9ce9-f39f2be65cc4" name="Changes" comment="solve day4">
-      <change beforePath="$PROJECT_DIR$/.idea/aoc_2026.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/aoc_2026.iml" afterDir="false" />
+    <list default="true" id="9362dc1d-b64c-4e51-9ce9-f39f2be65cc4" name="Changes" comment="solve day6 part1">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Cargo.lock" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Cargo.toml" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/day06/src/lib.rs" beforeDir="false" afterPath="$PROJECT_DIR$/day06/src/lib.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/day06/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/day06/src/main.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,7 +37,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="41" />
+    <option name="cachedIndexableFilesCount" value="47" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="ExecutionTargetManager" SELECTED_TARGET="RsBuildProfile:dev" />
@@ -61,61 +60,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000000001235" />
-      <entry key="S5" value="1.0000076182205762" />
-      <entry key="S10" value="1.0042993287522568" />
-      <entry key="S30" value="1.515581244575083" />
-      <entry key="S60" value="3.7537450530266625" />
-      <entry key="M2" value="9.976255249636104" />
-      <entry key="M5" value="32.97968673992383" />
-      <entry key="M10" value="78.87110328125765" />
-      <entry key="M15" value="123.09261816195048" />
-      <entry key="M30" value="219.79014969594755" />
-      <entry key="H1" value="313.7585734306051" />
-      <entry key="H2" value="382.6812777841291" />
-      <entry key="H4" value="448.50495739080753" />
-      <entry key="D1" value="1111.0529004444459" />
-      <entry key="W1" value="1607.8419546989162" />
+      <entry key="MS100" value="1.0000169311554248" />
+      <entry key="MS500" value="1.1247268310277698" />
+      <entry key="S2" value="1.9596299394782282" />
+      <entry key="S5" value="2.9730203248674787" />
+      <entry key="S10" value="3.9690275010925538" />
+      <entry key="S30" value="5.855473435181711" />
+      <entry key="S60" value="7.552223031525014" />
+      <entry key="M2" value="10.909604306779176" />
+      <entry key="M5" value="28.537820456556762" />
+      <entry key="M10" value="67.88215958444772" />
+      <entry key="M15" value="106.92165875057282" />
+      <entry key="M30" value="197.0982681911286" />
+      <entry key="H1" value="289.60570018964864" />
+      <entry key="H2" value="359.04842531455006" />
+      <entry key="H4" value="405.4370544209107" />
+      <entry key="D1" value="935.7245226372577" />
+      <entry key="W1" value="1884.2944863795274" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.7351926010680998E-112" />
-      <entry key="S2" value="1.3951092444885111E-28" />
-      <entry key="S5" value="1.0278544625043121E-11" />
-      <entry key="S10" value="4.506587818657659E-6" />
-      <entry key="S30" value="0.029150733990786055" />
-      <entry key="S60" value="0.314043815650895" />
-      <entry key="M2" value="1.4664631482449786" />
-      <entry key="M5" value="6.156040811517402" />
-      <entry key="M10" value="13.59956638877527" />
-      <entry key="M15" value="19.87575555048769" />
-      <entry key="M30" value="32.74118231578425" />
-      <entry key="H1" value="44.86328797702374" />
-      <entry key="H2" value="53.64063357386932" />
-      <entry key="H4" value="60.94563826863569" />
-      <entry key="D1" value="115.65918567198972" />
-      <entry key="W1" value="155.0752622508904" />
+      <entry key="MS500" value="1.9583233244941298E-200" />
+      <entry key="S2" value="1.1829628308621723E-50" />
+      <entry key="S5" value="1.0695188414649018E-20" />
+      <entry key="S10" value="1.0341965808288606E-10" />
+      <entry key="S30" value="4.8222293951836424E-4" />
+      <entry key="S60" value="0.025305063897809385" />
+      <entry key="M2" value="0.2254366981508122" />
+      <entry key="M5" value="1.6310316854464106" />
+      <entry key="M10" value="5.269978729853014" />
+      <entry key="M15" value="8.969324148726189" />
+      <entry key="M30" value="17.212755182047232" />
+      <entry key="H1" value="25.30690562546624" />
+      <entry key="H2" value="31.226362584286953" />
+      <entry key="H4" value="35.29654170264592" />
+      <entry key="D1" value="89.40386427966038" />
+      <entry key="W1" value="176.90356845937967" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9460576467255959" />
-      <entry key="MS500" value="0.9889709163809315" />
-      <entry key="S2" value="0.9972312513521421" />
-      <entry key="S5" value="0.9988978151484984" />
-      <entry key="S10" value="1.0034106339976763" />
-      <entry key="S30" value="1.5344874321010553" />
-      <entry key="S60" value="4.047639480939343" />
-      <entry key="M2" value="11.411716245051865" />
-      <entry key="M5" value="39.08086016402211" />
-      <entry key="M10" value="92.40349582362059" />
-      <entry key="M15" value="142.89908094537955" />
-      <entry key="M30" value="252.46977938390486" />
-      <entry key="H1" value="358.57786817794255" />
-      <entry key="H2" value="436.2950565691989" />
-      <entry key="H4" value="509.4352231691132" />
-      <entry key="D1" value="1226.7073586587896" />
-      <entry key="W1" value="1762.9163218453657" />
+      <entry key="MS100" value="0.9266035341216903" />
+      <entry key="MS500" value="1.1074213568827296" />
+      <entry key="S2" value="1.9519189965085366" />
+      <entry key="S5" value="2.9684796382143603" />
+      <entry key="S10" value="3.9654871135720393" />
+      <entry key="S30" value="5.8452901353465805" />
+      <entry key="S60" value="7.5612398912893255" />
+      <entry key="M2" value="11.105894636259357" />
+      <entry key="M5" value="30.112785639905066" />
+      <entry key="M10" value="73.08408556794139" />
+      <entry key="M15" value="115.82257590176553" />
+      <entry key="M30" value="214.2538352312855" />
+      <entry key="H1" value="314.87362450847087" />
+      <entry key="H2" value="390.25165919037937" />
+      <entry key="H4" value="440.7208293823809" />
+      <entry key="D1" value="1025.1240185348734" />
+      <entry key="W1" value="2061.1969283683247" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -127,50 +126,50 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Cargo.All Tests.executor": "Run",
-    "Cargo.Bench day04.executor": "Run",
-    "Cargo.Bench day05.executor": "Run",
-    "Cargo.Run aoc_2026 [aoc_2026].executor": "Run",
-    "Cargo.Run day01.executor": "Run",
-    "Cargo.Run day04.executor": "Run",
-    "Cargo.Run day05.executor": "Run",
-    "Cargo.Run day06.executor": "Run",
-    "Cargo.Run.executor": "Run",
-    "Cargo.Test test_oct.executor": "Run",
-    "Cargo.Test test_scanl.executor": "Run",
-    "Cargo.Test tests_day04::example.executor": "Run",
-    "Cargo.Test tests_day05.executor": "Run",
-    "Cargo.Test tests_day05::example.executor": "Run",
-    "CidrDebugProfileConversion": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.rust.reset.selective.auto.import": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "master",
-    "ignore.virus.scanning.warn.message": "true",
-    "last_opened_file_path": "C:/Users/kairo/dev/aoc_2026",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "org.rust.cargo.project.model.PROJECT_DISCOVERY": "true",
-    "org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon": "",
-    "org.rust.disableDetachedFileInspectionC:/Users/kairo/dev/aoc_2026/day01/main.rs": "true",
-    "org.rust.disableDetachedFileInspectionC:/Users/kairo/dev/aoc_2026/day1/src/main.rs": "true",
-    "org.rust.first.attach.projects": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Cargo.All Tests.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Bench day04.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Bench day05.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Run aoc_2026 [aoc_2026].executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Run day01.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Run day04.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Run day05.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Run day06.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Run.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Test test_oct.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Test test_scanl.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Test tests_day04::example.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Test tests_day05.executor&quot;: &quot;Run&quot;,
+    &quot;Cargo.Test tests_day05::example.executor&quot;: &quot;Run&quot;,
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.rust.reset.selective.auto.import&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/kairo/dev/aoc_2026&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;org.rust.cargo.project.model.PROJECT_DISCOVERY&quot;: &quot;true&quot;,
+    &quot;org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon&quot;: &quot;&quot;,
+    &quot;org.rust.disableDetachedFileInspectionC:/Users/kairo/dev/aoc_2026/day01/main.rs&quot;: &quot;true&quot;,
+    &quot;org.rust.disableDetachedFileInspectionC:/Users/kairo/dev/aoc_2026/day1/src/main.rs&quot;: &quot;true&quot;,
+    &quot;org.rust.first.attach.projects&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
-      "TEXT"
+  &quot;keyToStringList&quot;: {
+    &quot;com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File&quot;: [
+      &quot;TEXT&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\kairo\dev\aoc_2026\day01" />
@@ -334,6 +333,7 @@
     <MESSAGE value="Alle Jahre wieder" />
     <MESSAGE value="alles mit cargo template, lösungen rüber gezogen" />
     <MESSAGE value="solve day4" />
-    <option name="LAST_COMMIT_MESSAGE" value="solve day4" />
+    <MESSAGE value="solve day6 part1" />
+    <option name="LAST_COMMIT_MESSAGE" value="solve day6 part1" />
   </component>
 </project>

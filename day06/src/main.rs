@@ -17,6 +17,6 @@ mod tests_day06 {
     #[test]
     fn example() {
         let input = "<fillme>";
-        assert_eq!((0, 0), run(input.as_bytes()));
+        assert_eq!((0, "hi".to_string()), run(input.as_bytes()));
     }
 }
