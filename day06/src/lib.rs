@@ -9,6 +9,10 @@ struct Instruction {
     connections: Vec<usize>,
 }
 
+const A: (usize, usize) = (47, 30);
+const B: (usize, usize) = (29, 59);
+const C: (usize, usize) = (56, 35);
+
 impl From<&str> for Instruction {
     fn from(line: &str) -> Self {
         let mut split = line.split("-");
@@ -57,52 +61,45 @@ pub fn run<R: BufRead>(reader: R) -> (usize, String) {
     }
 
     let res_mid = distance(usize::MAX, &connections, &candidates);
-    const A: (usize, usize) = (47, 30);
-    const B: (usize, usize) = (29, 59);
-    const C: (usize, usize) = (56, 35);
 
-    let dist_1_2026 = distance(2026, &connections, &[1]);
-    let dist_2_2026 = distance(2026, &connections, &[2]);
-    let dist_3_2026 = distance(2026, &connections, &[3]);
-    let dist_mid_2026 = distance(2026, &connections, &[res_mid]);
+    let mut v2026_candidates = determine_triang_candidates(2026, &connections);
 
-    let dist_1_res = distance(res_mid, &connections, &[1]);
-    let dist_2_res = distance(res_mid, &connections, &[2]);
-    let dist_3_res = distance(res_mid, &connections, &[3]);
-
-    let mid_circle_1 = determine_circle_candidates(A, dist_1_res);
-    let mid_circle_2 = determine_circle_candidates(B, dist_2_res);
-    let mid_circle_3 = determine_circle_candidates(C, dist_3_res);
-
-    let mid_transformed = *mid_circle_1
-        .iter()
-        .filter(|val| mid_circle_2.contains(val) && mid_circle_3.contains(val))
-        .next().expect("No mid intersection found");
-
-    let res_circle_1_2026 = determine_circle_candidates(A, dist_1_2026);
-    let res_circle_2_2026 = determine_circle_candidates(B, dist_2_2026);
-    let res_circle_3_2026 = determine_circle_candidates(C, dist_3_2026);
-    let res_circle_mid_2026 = determine_circle_candidates(mid_transformed, dist_mid_2026);
-
-
-    let t_2026_transformed = res_circle_1_2026
-        .iter()
-        .filter(|val| res_circle_2_2026.contains(val) && res_circle_3_2026.contains(val) && res_circle_mid_2026.contains(val))
-        .next().expect("No 2026 intersection found");
-
-
-    (res_mid, format!{"{},{}", t_2026_transformed.0, t_2026_transformed.1})
-}
-
-fn print_map(to_print: &HashMap<(usize, usize), char>) {
-
-    for row in 0..128 {
-        for column in 0..256 {
-            to_print.get(&(row, column)).map(|c| print!("{}", c)).unwrap_or_else(|| print!("."));
+    // behold: the downfall of my sanity
+    for key in connections.keys() {
+        let findme = determine_triang_candidates(*key, &connections);
+        if findme.len() == 1 {
+            let single_candidate =  *findme.iter().next().unwrap();
+            let dist_found = distance(2026, &connections, &[*key]);
+            let circle_found = determine_circle_candidates(single_candidate, dist_found);
+            v2026_candidates = v2026_candidates.into_iter().filter(|val| circle_found.contains(val)).collect();
+            if v2026_candidates.len() == 1 {
+                break;
+            }
         }
-        println!();
     }
+
+    let res_p2 = v2026_candidates[0];
+    (
+        res_mid,
+        format! {"{},{}", res_p2.0, res_p2.1},
+    )
 }
+
+fn determine_triang_candidates(triang: usize, connections: &HashMap<usize, Vec<usize>>) -> Vec<(usize, usize)> {
+    let dist_1_mid = distance(triang, connections, &[1]);
+    let dist_2_mid = distance(triang, connections, &[2]);
+    let dist_3_mid = distance(triang, connections, &[3]);
+
+    let triang_circle_1 = determine_circle_candidates(crate::A, dist_1_mid);
+    let triang_circle_2 = determine_circle_candidates(crate::B, dist_2_mid);
+    let triang_circle_3 = determine_circle_candidates(crate::C, dist_3_mid);
+
+    triang_circle_1
+        .into_iter()
+        .filter(|val| triang_circle_2.contains(val) && triang_circle_3.contains(val))
+        .collect()
+}
+
 
 fn determine_circle_candidates(
     (s_r, s_c): (usize, usize),
