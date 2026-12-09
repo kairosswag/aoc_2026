@@ -1,14 +1,19 @@
 use std::io::BufRead;
 
-pub fn run<R: BufRead>(reader: R) -> (String, usize) {
+pub fn run<R: BufRead>(reader: R) -> (String, String) {
     let (pattern, start, length) = parse_lines(reader);
 
-    let mut res = Vec::new();
+    let mut res_p1 = Vec::new();
     for i in start..start + length {
-        res.push(determine_origin(&pattern, i));
+        res_p1.push(determine_origin(&pattern, i));
     }
 
-    (res.iter().collect::<String>(), 5)
+    let mut res_p2 = Vec::new();
+    for i in start + 100000000000000..start + 100000000000000 + length {
+        res_p2.push(determine_origin(&pattern, i));
+    }
+
+    (res_p1.iter().collect::<String>(), res_p2.iter().collect::<String>())
 }
 
 fn determine_origin(pattern: &[u8], start: usize) -> char {

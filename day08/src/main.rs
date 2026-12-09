@@ -19,6 +19,6 @@ mod tests_day08 {
         let input = "Seed: abcde
 Password start: 60
 Password length: 8";
-        assert_eq!(("dceacbed".to_string(), 5), run(input.as_bytes()));
+        assert_eq!(("dceacbed".to_string(), "edebcaac".to_string()), run(input.as_bytes()));
     }
 }
